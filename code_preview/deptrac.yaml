@@ -1,0 +1,173 @@
+deptrac:
+    paths:
+        - ./src
+    exclude_files:
+        - '#(^|/)tests?(/|$)#'
+
+    layers:
+        - name: Domain
+          collectors:
+              - type: classLike
+                value: '^App\\Domain\\.*'
+
+        - name: Application
+          collectors:
+              - type: classLike
+                value: '^App\\Application\\.*'
+
+        - name: Infrastructure
+          collectors:
+              - type: classLike
+                value: '^App\\Infrastructure\\.*'
+
+        - name: Presentation
+          collectors:
+              - type: classLike
+                value: '^App\\Presentation\\.*'
+
+
+        - name: MisplacedCategorizedNamespaces
+          collectors:
+              - type: bool
+                must:
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\Entity\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: "^App\\Domain\\.*"
+
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\Service\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: '^App\\(Domain|Application|Infrastructure)\\.*'
+
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\EventHandler\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: ^App\\(Application|Infrastructure)\\.*
+
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\EventSubscriber\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: ^App\\(Application|Infrastructure|Presentation)\\.*
+
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\Mapper\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: ^App\\Application\\.*
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\Manager\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: ^App\\Application\\.*
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\Validator\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: ^App\\Application\\.*
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\Message\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: ^App\\Application\\.*
+
+                    # Infrastructure-only categories
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\Repository\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: ^App\\Infrastructure\\.*
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\MessageHandler\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: ^App\\Infrastructure\\.*
+
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\Controller\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: ^App\\Presentation\\.*
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\Action\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: ^App\\Presentation\\.*
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\Input\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: ^App\\Presentation\\.*
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\Output\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: ^App\\Presentation\\.*
+                    - type: bool
+                      must:
+                          - type: classLike
+                            value: \\Middleware\\.
+                          - type: bool
+                            must_not:
+                                - type: classLike
+                                  value: ^App\\Presentation\\.*
+
+    ruleset:
+        Domain: []
+        Application:
+            - Domain
+        Infrastructure:
+            - Application
+            - Domain
+        Presentation:
+            - Application
+            - Domain
+
+        MisplacedCategorizedNamespaces: []
+

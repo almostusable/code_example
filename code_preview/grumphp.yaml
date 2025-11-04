@@ -1,0 +1,42 @@
+parameters:
+    tasks:
+        phpstan:
+            configuration: phpstan.dist.neon
+            memory_limit: "512M"
+            use_grumphp_paths: false
+
+        deptrac:
+            depfile: deptrac.yaml       # was: config_file
+            formatter: console          # valid
+            # Optional (supported by your version):
+            # cache_file: .deptrac.cache
+            # output: null               # or a file path to write the report
+
+        # Debug-call guard (Option A): if your version provides git_blacklist
+        git_blacklist:
+            keywords:
+                - 'var_dump('
+                - 'print_r('
+                - 'dump('
+                - '\\bdd\\('
+                - 'die('
+                - 'exit('
+                - 'console\.log('
+            whitelist_patterns:
+                - '/^src\/.*\.(php|phtml|php8|inc|module|js|ts)$/'
+            triggered_by: [php, phtml, php8, inc, module, js, ts]
+            ignore_patterns:
+                - '/^tests?\//'
+
+        composer:
+            file: composer.json
+            no_check_all: false
+            no_check_lock: false
+
+    hooks:
+        pre-commit:
+            enabled: true
+        commit-msg:
+            enabled: false
+        pre-push:
+            enabled: false

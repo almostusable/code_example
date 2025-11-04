@@ -1,0 +1,17 @@
+parameters:
+    level: 8
+    paths:
+        - bin/
+        - config/
+        - public/
+        - src/
+        - tests/
+    excludePaths:
+        - tests/
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        - '#Method App\\Domain\\Entity\\User::getUserIdentifier\(\) should return non-empty-string but returns string#'
+        -
+            message: '#Parameter \#3 \$value of function curl_setopt expects non-empty-string, string given#'
+            paths:
+                - src/Infrastructure/Service/Mailer.php
